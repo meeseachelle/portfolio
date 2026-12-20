@@ -30,21 +30,19 @@ const rest = work.filter((entry) => !entry.data.featured);
       class="relative z-10 mx-auto max-w-5xl px-6 pt-16 pb-8 sm:px-8 sm:pt-24"
     >
       <SandDollar />
-    <!-- No max-width cap: the line needs the full content column to stay on one
-         line. nowrap only from sm up — below that the viewport is genuinely too
-         narrow for 24 characters at hero size, so it wraps rather than
-         overflowing. -->
-    <h1 class="text-display text-kelp-900 sm:whitespace-nowrap">
-      Human in nature.<br />Designer of experiences.
+    <!-- The line is too long for one line at hero size, so it wraps; balance
+         keeps the two lines close in length instead of leaving a short orphan,
+         and the width cap stops it from stretching into one very long line on
+         wide screens. -->
+    <h1 class="text-display max-w-4xl text-balance text-kelp-900">
+      Product design for the systems that run the physical world.
     </h1>
 
     <p class="text-lede mt-8 max-w-2xl leading-relaxed text-kelp-700">
-      I'm a product designer and systems-thinker in San Francisco building in
-      supply chain, infrastructure, and sustainability.
-    </p>
-
-    <p class="text-lede mt-5 max-w-2xl leading-relaxed text-kelp-700">
-      Making waves and staying curious.
+      Senior product designer in San Francisco.<br />
+      I've designed for shipping
+      fleets, farmland, carbon accounting, and AI agents for legal teams, at
+      PERSUIT, Sofar Ocean, Corteva, and Carbon Direct.
     </p>
 
     <p class="mt-6 flex max-w-2xl items-center gap-2.5 text-[0.9375rem] leading-relaxed text-fog-500">

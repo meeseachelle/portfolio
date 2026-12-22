@@ -1,88 +1,158 @@
 ---
-title: 'Cutting hours of manual entry out of construction quoting'
+title: 'Helping construction vendors trade without the back-and-forth'
 company: 'Kojo Technologies'
-summary: 'Kojo allowed integrations between customers and vendors to seamlessly process RFQs and bids. I led design of the new integrations visibility panel as well as the revamped bid portal.'
-role: 'Workflow design lead: current-state analysis, journey mapping, interaction design, usability testing'
+summary: 'Kojo connects construction contractors with the vendors they buy materials from. I designed both ways a vendor works in it: a self-serve control panel for vendors with a live integration, and a bid portal for vendors without one.'
+role: 'Product designer. Led design for both workflows: current-state analysis, interaction design, edge cases, email flows, usability testing'
 year: '2025'
-tags: ['Analysis', 'User testing']
-impact: '701 unique users and 459 PDFs scanned in release week'
+tags: ['Workflow design', 'Self-serve', 'User testing']
+impact: '968 vendor–contractor connections live, with Kojo staff’s share of setup activity down from 43% to 22%'
 cover: '../../assets/work/construction-quote-processing/cover-bid-portal.jpg'
 coverAlt: "Kojo's redesigned bid portal shown on desktop and mobile over a photograph of a glass high-rise under construction"
 habitat: 'built'
 order: 1
 featured: true
-featureImage: '../../assets/work/construction-quote-processing/Customer details manage integrations.png'
+featureImage: '../../assets/work/construction-quote-processing/integrations-customer-page.png'
 featureImageAlt: 'Kojo Manage Integrations page for a customer, showing account details, target go-live date, and incoming and outgoing order and data integration toggles'
 ---
 
 import Figure from '../../components/Figure.astro';
-import currentUpload from '../../assets/work/construction-quote-processing/current-state-upload-flow.png';
+import before from '../../assets/work/construction-quote-processing/integrations-before-request-links.png';
+import earlierConcept from '../../assets/work/construction-quote-processing/integrations-earlier-concept.png';
+import customerPage from '../../assets/work/construction-quote-processing/integrations-customer-page.png';
+import requestStates from '../../assets/work/construction-quote-processing/integrations-request-states.png';
 import currentManual from '../../assets/work/construction-quote-processing/current-state-manual-entry.png';
-import currentFlow from '../../assets/work/construction-quote-processing/current-state-flow-diagram.png';
-import persona from '../../assets/work/construction-quote-processing/persona-inside-sales-rep.png';
-import journeyMap from '../../assets/work/construction-quote-processing/journey-map-current-state.png';
 import iter1 from '../../assets/work/construction-quote-processing/iteration-1-single-page.png';
 import iter2Stepper from '../../assets/work/construction-quote-processing/iteration-2-stepper-upload.png';
 import iter2Scan from '../../assets/work/construction-quote-processing/iteration-2-scan-line-items.png';
-import iter3Account from '../../assets/work/construction-quote-processing/iteration-3-account-creation.png';
-import iter3Mapping from '../../assets/work/construction-quote-processing/iteration-3-quote-mapping.png';
 import finalChoice from '../../assets/work/construction-quote-processing/final-entry-choice.png';
 
-## Context
+**Team:** One PM and one engineer on integrations; PM, integrations specialist
+and customer success on the bid portal.
 
-Kojo is a construction materials inventory platform. I led the workflow design
-for vendors responding to requests for quotes, from onboarding through document
-processing to review.
+**Timeline:** Integrations designed Nov 2024 to Mar 2025, launched to all
+customers Sep 2025. Bid portal 2025.
 
-Vendors not yet integrated traded emails with customer success, then manually
-entered every line item. Line items run into the hundreds. The quotes run from
-hundreds of thousands to millions. A tedious step sat directly in front of the
-most consequential transaction these businesses make.
+**Users:** Vendor sales and operations staff; contractor purchasing teams.
 
-## The key decision
+## Results
 
-**Start from recorded behavior, not the wireframes.** I tested the existing
-designs internally and watched Fullstory recordings to find where vendors
-actually stalled. The redesign responded to real friction rather than assumed
-friction.
+- **968** vendor–contractor connections live, across 157 vendors and 325 contractors
+- **43% to 22%**: the share of integration setup activity still done by Kojo staff, over the first year of tracking
+- **15 days**: median time from a contractor's request to the vendor being ready
+- **701** people used the new bid portal in its release week, and 459 quote PDFs were scanned
+
+## One vendor, two situations
+
+A contractor asks for a quote, a vendor prices it, and an order follows. How
+much typing that takes depends on whether the vendor's system is integrated with
+Kojo.
+
+- **Integrated vendors** exchange quotes, orders and invoices automatically. Getting an integration switched on meant asking Kojo and waiting.
+- **Vendors without an integration** traded emails with customer success, then typed in every line item by hand. Quotes can run to hundreds of lines and millions of dollars.
+
+In both cases, Kojo staff sat between two businesses that wanted to deal with
+each other directly.
+
+## Part 1: The integrations control panel
+
+Contractors could request an integration, but the request carried no date.
+Vendors couldn't see who was waiting or what they had been promised. Of 197
+requests made through the old flow, none had a go-live date.
+
+<Figure
+  src={before}
+  alt="Original vendor list where each document has its own Request Integration link and no date"
+  caption="Before: contractors requested each document separately, with no date attached."
+  width="wide"
+/>
+
+### Where I came in
+
+I took over after two rounds of early concepts by another designer. They had
+established the core idea: contractors request a date, and vendors publish a lead
+time. I led the work from the third iteration through launch-ready design,
+covering both sides of the request, the emails between them, and vendor setup for
+EDI and API.
+
+### Decision 1: Give each customer a page, not a stack of pop-ups
+
+The earlier concept opened a side panel from the customer list, then a separate
+pop-up for each group of documents. Vendors had to open several layers to
+understand one customer.
+
+I moved everything onto a single page: the go-live date, incoming and outgoing
+document switches, account numbers, pricing and branches, with one save. A vendor
+can see what a customer asked for and act on it in the same place.
+
+<Figure
+  src={earlierConcept}
+  alt="Earlier concept with a pop-up for data integrations over a side panel over the customer table"
+  caption="Earlier concept: a pop-up over a side panel over a table."
+  width="wide"
+/>
+
+<Figure
+  src={customerPage}
+  alt="Manage Integrations page with customer details on the left and go-live date and document switches on the right"
+  caption="My redesign: one customer, one page, one save."
+  width="wide"
+/>
+
+### Decision 2: Make the date required, and make it realistic
+
+A request can't be sent without a target go-live date. The earliest date a
+contractor can pick is set by the vendor's own lead time, so the commitment starts
+out achievable.
+
+I also asked contractors for their order volume over the last six months, which
+helps vendors decide whom to set up first.
+
+### Decision 3: Design the renegotiation, not only the request
+
+Dates slip. When a vendor can't make one, they contact the customer from the setup
+page. The contractor's original request reopens with everything locked except the
+date, so the only thing left to do is choose a new one. The vendor then gets an
+email with the update.
+
+<Figure
+  src={requestStates}
+  alt="Three states of the integration request form, the last with every field locked except the date"
+  caption="The same form in three states: first request, adding to an open request, and choosing a new date."
+  width="wide"
+/>
+
+### Decision 4: Block the mistakes that would break an order
+
+- Document switches stay off until the customer's account numbers are added.
+- A vendor who sends a document before turning on its switch gets an email explaining what to do.
+- Contractors who try to request a vendor Kojo already supports are sent back to the right form.
+- Leaving with unsaved changes asks for confirmation.
+
+### What happened
+
+- **Vendors took over the work.** 207 people at 126 vendors have worked in the setup screens. Kojo's share of the activity fell from 43% in late 2025 to 22% in late 2026.
+- **Dates held.** All 380 requests since launch carry a date, which the form requires. The more telling number is that only two needed the vendor to ask for a later one.
+- **Setup is quick when the groundwork exists.** Half of the 216 requests tracked end to end were ready within 15 days, and a quarter within two.
+
+## Part 2: The bid portal
+
+Vendors without an integration still had to get quotes into Kojo. I started from
+recorded behavior: I tested the existing designs internally and watched Fullstory
+sessions to find where vendors stalled. Then I mapped the current journey with my
+PM, integrations specialist and customer success.
 
 <Figure
   src={currentManual}
   alt="Existing manual entry screen with a dense table of requested line items, each row requiring unit price, tax, and lead time to be typed in"
-  caption="The table vendors were filling by hand. Hundreds of rows, on quotes worth up to millions."
+  caption="The table vendors were filling by hand."
   width="wide"
 />
 
-<Figure
-  src={currentUpload}
-  alt="Existing bid portal showing a vertical sequence of steps for uploading a quote PDF, reviewing requested items, and submitting the total quote, all stacked on a single page"
-  width="wide"
-/>
+### Decision 1: Give the work a visible end
 
-<Figure
-  src={currentFlow}
-  alt="Flow diagram of the current state showing parallel paths for PDF actions, table actions, and yields actions, with decision points between them"
-  width="wide"
-/>
-
-<Figure
-  src={persona}
-  alt="Persona sheet for Mike Thompson, an inside sales representative at a supplier in Los Angeles, listing his jobs to be done, goals and motivations, challenges and pain points, and user roles and permissions"
-/>
-
-<Figure
-  src={journeyMap}
-  alt="Wide current-state journey map made of sticky notes in horizontal lanes, tracking the vendor's steps from receiving an RFQ email through submitting a completed quote"
-  caption="Journey map built with my PM, integrations specialist, and customer success."
-  width="wide"
-/>
-
-## What I did
-
-**Three iterations, one page to stepper.** The single-page version tested worse
-for a specific reason: on a quote with 300 line items, showing every stage at
-once meant vendors never knew whether they were done. Splitting it gave the work
-a visible end.
+My first version put every stage on one page. It tested worse, because on a quote
+with 300 line items vendors never knew whether they were done. I split it into
+steps, one task per page.
 
 <Figure
   src={iter1}
@@ -98,8 +168,11 @@ a visible end.
   width="wide"
 />
 
-**Kept the source PDF beside the extracted table.** Vendors verify a scan
-without switching context, the step that decides whether they trust it.
+### Decision 2: Keep the original quote in view
+
+Vendors check a scan before they trust it. I placed the source PDF beside the
+extracted table so they could verify each line without switching windows. The
+system suggests matches, and the vendor confirms them.
 
 <Figure
   src={iter2Scan}
@@ -107,21 +180,9 @@ without switching context, the step that decides whether they trust it.
   width="wide"
 />
 
-<Figure
-  src={iter3Mapping}
-  alt="Mapping screen pairing scanned quote line items on the left with the customer's requested RFQ items on the right, with dropdown controls to match them"
-  caption="Where automation and judgment meet: the system suggests, the vendor confirms."
-  width="wide"
-/>
+### Decision 3: Treat manual entry as an equal choice
 
-<Figure
-  src={iter3Account}
-  alt="Account registration screen for the Kojo bid portal, alongside a welcome panel explaining how to submit a quote"
-  caption="Iteration 3: authentication entered scope once we needed to capture who was submitting."
-  width="wide"
-/>
-
-**Kept manual entry first-class**, not a fallback.
+Uploading a PDF and typing a quote appear as two equally weighted options.
 
 <Figure
   src={finalChoice}
@@ -129,22 +190,24 @@ without switching context, the step that decides whether they trust it.
   width="wide"
 />
 
-**Tested with four participants:** two internal, two external vendors. They
-understood the upload CTA and liked the dedicated pages. Fixes that came out of
-it: limit uploads to one file, rename the confusing "next" buttons, make
-scrollability obvious, consider bulk editing.
+### Testing
 
-## Outcome
+I tested with four participants, two internal and two external vendors. They
+understood the upload button and liked having a page per task. I limited uploads to
+one file, renamed confusing "next" buttons and made it clearer that tables scroll.
 
-Release week:
+### What happened
 
-- **701** unique users on the new bid portal
-- **459** PDFs scanned
-- **333** quotes still entered manually
+In release week, 701 people used the portal. They scanned 459 PDFs and entered 333
+quotes by hand.
 
-> "You just saved me half the time it takes to enter a quote"
+> "You just saved me half the time it takes to enter a quote."
 >
-> Tom, Commercial Pipe & Supply
+> Tom, vendor
 
-The 333 is the honest number. A third of vendors bypassed scanning. That gap
-was next on my list.
+## What I would look at next
+
+Both launches left a gap I would want to understand before adding features.
+
+- **Integrations:** vendors opened 802 customer records but switched a document on or off in only 200. Some of that is browsing. I would watch sessions to find out how much is people getting stuck.
+- **Bid portal:** 333 quotes were still typed by hand. I would ask those vendors whether they didn't trust the scan, didn't have a PDF, or were simply faster typing.
